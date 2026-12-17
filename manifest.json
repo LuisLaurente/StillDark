@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "StillDark",
+  "description": "Adapta los fondos claros y el contraste del texto sin invertir imágenes.",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "action": {"default_title": "Activar o desactivar StillDark"},
+  "background": {"service_worker": "control.js"},
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*", "file:///*"],
+    "all_frames": true,
+    "js": ["noche.js"]
+  }]
+}
